@@ -1,0 +1,279 @@
+/* A separate watch on the same berth. All dimensions here are CSS px. */
+#phone,.touch #game{display:none}
+html.touch,html.touch body{
+  width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  background:#101f29
+}
+html.touch body{position:fixed;inset:0}
+.touch #phone{
+  --t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);
+  --r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);
+  --edgeL:calc(var(--l) + 16px);--edgeR:calc(var(--r) + 16px);
+  --dock:calc(152px + var(--b));--topbar:calc(74px + var(--t));
+  --ivory:#fff3d7;--gold:#ffc254;--mint:#74efc4;--dark:#11212a;
+  display:block;position:absolute;inset:0;width:100%;height:100%;height:100dvh;
+  max-height:100%;overflow:hidden;isolation:isolate;touch-action:none;
+  font:700 16px/1.2 Port,Arial,sans-serif;font-variant-numeric:tabular-nums;
+  color:var(--ivory);background:#13252e;
+}
+#phone *{touch-action:none}
+#phone button,#touchRail{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-width:48px;min-height:48px;font:900 16px/1.12 Port,Arial,sans-serif;
+  padding:0 14px;background:#1c313df2;color:var(--ivory);border:1px solid #dceff936;
+  border-radius:12px;box-shadow:inset 0 1px 0 #fff1;cursor:pointer;
+}
+#phone button:hover{outline:none}
+#phone button:focus-visible{outline:3px solid var(--mint)}
+#phone button:active{filter:brightness(1.14);transform:scale(.983)}
+#phone button[aria-disabled=true]{cursor:default;filter:none;transform:none}
+#phone i{display:inline-flex;flex:none;font-style:normal}
+#phone button.circle,#phone .soundTouch,#phone .expandTouch{height:50px;width:50px;padding:0;flex:none}
+#phone .icon{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#phone .brass{
+  border-color:#ffde8c #ffcd65 #e79b2b;box-shadow:inset 0 1px #fff6bd,0 3px #b87126,0 6px 20px #0003;
+  background:linear-gradient(175deg,#ffcd6a,#ffb643);color:#18252c;
+  height:60px;width:100%;font-size:20px;letter-spacing:-.2px;
+}
+#phone .brass .icon{width:24px;height:24px}
+#phone .brass:active{box-shadow:0 1px #ac7323;transform:translateY(2px)}
+#phone .watchTag,#phone .jobDetail,#watchPort{
+  text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:900;color:var(--gold)
+}
+#phoneHome,#touchShade,#phone .touchBlock,#phoneWatch,.dawnShade,#touchDawn{
+  position:absolute;inset:0;width:100%;height:100%
+}
+#phoneHome{
+  background:#192c39;display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(var(--t) + clamp(32px,7svh,80px)) calc(var(--r) + 24px) calc(var(--b) + clamp(23px,5svh,52px)) calc(var(--l) + 24px)
+}
+#touchDawn{object-fit:cover;object-position:66% 46%;pointer-events:none}
+.dawnShade{background:linear-gradient(#0b1825cb 0%,#101d2994 18%,#19334200 40%,#162f3900 53%,#0e222edb 76%,#0b1d27 99%)}
+#phoneHome header,#homeControls{width:100%;max-width:430px;position:relative;margin:0 auto}
+#watchWordmark{display:grid;gap:6px;color:#fff1d0;filter:drop-shadow(0 2px 5px #09131866)}
+#watchWordmark svg:first-child{width:68%}
+#watchWordmark svg+svg{width:100%}
+#watchPort{display:flex;align-items:center;gap:13px;margin-top:12px;letter-spacing:2.75px;font-size:clamp(12px,3.4vw,17px)}
+#watchPort span{position:relative;height:2px;flex:1;background:var(--gold);margin-right:30px}
+#watchPort span::after{content:"";position:absolute;right:-27px;top:-4px;width:21px;height:10px;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px);transform:skew(-29deg)}
+#phone .jobDetail{display:flex;gap:9px;align-items:center;justify-content:center;color:var(--ivory);letter-spacing:1.42px;margin-bottom:12px}
+#phone .jobDetail i{color:var(--gold)}
+.homeTools{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:15px}
+.homeTools button{flex:1;height:50px}
+#phone .homeTools .soundTouch[aria-pressed=true]{color:var(--gold)}
+#phone #homeStars{color:#ffc762;font-size:15px}
+#mobileBay,#mobileView,#waterHaze{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#mobileBay{bottom:var(--dock);height:auto}
+#mobileView{display:block;touch-action:none}
+#waterHaze,#lineGuide{pointer-events:none}
+#waterHaze{background:linear-gradient(#0e222d80,transparent 24%,transparent 87%,#0f212d55)}
+#lineGuide{position:absolute;top:0;left:0;border-left:2px dashed #c8fff4c9;filter:drop-shadow(0 1px 2px #123a42)}
+#phone #touchBeacon{
+  --ink:#ffca61;position:absolute;left:0;top:0;background:none;padding:0;border:0;
+  min-width:60px;height:54px;box-shadow:none;will-change:transform
+}
+#phone #touchBeacon.carry{--ink:#7effce}
+#phone #touchBeacon span{
+  color:#122330;background:var(--ink);font-size:14px;padding:6px 11px 7px;
+  display:block;border-radius:6px;box-shadow:0 0 0 2px #182631d9,0 3px 9px #0e161fa3;white-space:nowrap
+}
+#touchBeacon span:after{
+  content:'';position:absolute;top:72%;left:calc(50% - 6px);width:12px;height:12px;
+  transform:rotate(45deg);box-shadow:2px 2px 0 #172630eb;background:var(--ink)
+}
+#touchBeacon.side span:after{display:none}
+#phoneWatch{pointer-events:none}
+#phone.resting #mobileBay{transform:scale(1.55);transform-origin:center top}
+#phone.resting #touchBeacon,#phone.resting #lineGuide{display:none}
+#watchHeader{
+  display:flex;position:absolute;left:0;top:0;width:100%;height:var(--topbar);align-items:center;gap:12px;
+  padding:calc(var(--t) + 8px) var(--edgeR) 8px var(--edgeL);
+  background:linear-gradient(180deg,#0d222eef,#0d212da3 67%,#0d212d00 100%)
+}
+#watchHeader>div:first-child{flex:1;min-width:0;text-shadow:0 1px 3px #0b1a24a6}
+#watchName{font-size:21px;font-weight:900;letter-spacing:-.4px}
+#watchTag{margin-bottom:3px}
+#watchScore{padding:5px 10px;border-radius:9px;background:#102733db;
+  font-size:14px;color:#f2eee8;text-shadow:0 2px 2px #0d2530;font-variant-numeric:tabular-nums}
+#watchPoints{color:var(--gold);font-weight:900;font-size:20px}
+#phone #pauseTouch{background:#112632ca}
+#condition{position:absolute;left:var(--edgeL);top:var(--topbar);display:flex;gap:5px}
+#condition span{background:#112632dd;font-size:12px;color:#fffaea;padding:5px 8px;border-radius:6px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 7px #16100a21}
+#condition .icon{width:16px;height:16px}
+#condition #windTouch{color:var(--mint)}
+#condition #windTouch:empty{display:none}
+#touchRadio{
+  position:absolute;bottom:calc(var(--dock) + 12px);left:50%;transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - var(--edgeL) - var(--edgeR));
+  padding:8px 13px;display:flex;align-items:center;gap:8px;
+  color:#fffff2;background:#10222de3;border-radius:18px;font-size:14px;
+  box-shadow:0 1px 5px #0e181c33;line-height:1.25
+}
+#touchRadio .icon{height:16px;color:var(--mint)}
+#touchConsole{
+  position:absolute;inset:auto 0 0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;pointer-events:auto;
+  min-height:var(--dock);height:var(--dock);padding:10px var(--edgeR) calc(14px + var(--b)) var(--edgeL);
+  background:linear-gradient(173deg,#203643,#10232e 68%);border-top:1px solid #f7f1da5e;box-shadow:0 -4px 16px #0b101734;
+}
+#touchInfo,#leverHousing{width:100%;max-width:540px}
+#touchInfo{display:grid;gap:3px;align-content:center;text-align:center}
+#coach{font-size:21px;letter-spacing:-.32px;font-weight:900}
+#nextTip{font-size:15px;font-weight:700;color:#cadadf}
+#leverHousing{display:flex;position:relative;align-items:center;justify-content:center}
+#phone #touchAct{height:57px}
+#phone #touchRail{height:61px;width:100%;padding:0 29px;background:#091922;box-shadow:inset 0 4px 8px #050b1066;border-color:#ffffff30}
+#travelSlot{position:relative;height:100%;flex:1;display:flex;align-items:center}
+#travelSlot:before{content:"";position:absolute;inset:50% -7px auto;height:4px;background:#587079;border-radius:8px;transform:translateY(-50%)}
+#travelSlot:after{content:"";background:repeating-linear-gradient(90deg,#a1b6b8 0 2px,transparent 2px 10%);position:absolute;inset:17px 0;height:6px;opacity:.68}
+#toGo{position:absolute;top:calc(50% - 2px);height:4px;border-radius:2px;background:#f8b549}
+#phone .latched #toGo{background:#79eac5;box-shadow:0 0 8px #5cdbb142}
+#finger,#truckDot,#stopMarker{position:absolute;z-index:1;top:50%;transform:translate(-50%,-50%);border-radius:8px}
+#finger{width:48px;height:48px;background:linear-gradient(#ffcf70,#ffb333);border:1px solid #ffdf93;box-shadow:0 2px #9e6223,0 3px 8px #0005;display:grid;place-items:center}
+#finger i{width:16px;height:19px;background:repeating-linear-gradient(90deg,#664527 0 3px,transparent 3px 6.5px);border-radius:1px}
+#truckDot{height:12px;width:12px;background:white;border-radius:50%;box-shadow:0 0 0 3px #1a404f}
+#stopMarker{width:48px;height:48px;display:grid;place-items:center;background:#1e564e;border:2px dashed var(--mint);box-shadow:0 0 14px #5efcb336}
+#stopMarker i{width:15px;height:15px;transform:rotate(45deg);border:3px solid #132f34;background:var(--mint);border-radius:3px;outline:2px solid var(--mint)}
+#phone .latched #finger{background:#6ce6b6;border-color:#a6ffe6;box-shadow:0 2px 0 #238870}
+#phone .latched #finger i{background:none;border:solid #123735;border-width:0 0 4px 4px;height:13px;width:22px;transform:translateY(-3px) rotate(-45deg)}
+#phone .latched #truckDot{z-index:1;top:50%;height:12px;width:12px;background:#fff6de;box-shadow:0 0 0 3px #0a2b36,0 0 12px #9cffe6a3}
+#brakeGauge{
+  position:absolute;left:4px;right:4px;height:14px;top:-23px;border-radius:5px;
+  background:linear-gradient(90deg,#daaa5b75,#ffbf5bca 65%,#f88348 84%,#fc6646);
+  box-shadow:0 0 0 3px #081923,inset 0 1px #ffffff5c
+}
+#brakeZone{position:absolute;inset:-2px auto;background:var(--mint);border-inline:2px solid #e6fff2;box-shadow:0 0 9px #42ddab99}
+#brakeZone b{position:absolute;left:calc(50% - 1px);top:3px;bottom:3px;border-left:3px solid #188064}
+#brakeNeedle{position:absolute;top:-6px;width:6px;background:#fffcf0;height:26px;transform:translateX(-50%);box-shadow:0 0 0 2px #0e232d,0 2px 6px #000c;border-radius:2px}
+#touchConsole.gauge{gap:34px}
+#touchConsole.gauge #nextTip{display:none}
+#phone .green #touchAct{background:#77f2c7;box-shadow:0 3px #2b9578,0 0 20px #74f4c026;border-color:#d7fff0}
+#phone .hold #touchAct{background:#182e39;border-color:#53717c;color:var(--ivory);box-shadow:inset 0 2px 4px #09151c3d}
+#phone .good #touchAct{background:#184a42;border-color:#50cbad;color:#8bffda}
+#phone .miss #touchAct{color:#ffab80;border-color:#da8864}
+#touchShade,.touchBlock{
+  padding:calc(var(--t) + 12px) var(--edgeR) calc(var(--b) + 12px) var(--edgeL);
+  display:grid;place-items:center;background:#06141a94
+}
+#phone .touchCard{
+  width:min(100%,405px);padding:22px;background:linear-gradient(135deg,#233c49fa,#0e202afc);
+  border:1px solid #e3f0fa4d;box-shadow:0 14px 42px #08101069;border-radius:20px;
+}
+#phone h2{font-size:30px;letter-spacing:-.7px;line-height:1.11;margin-top:3px}
+#phone p{font-size:15px;line-height:1.36;color:#d1dce0}
+#phone .sheetHead{display:flex;justify-content:space-between;align-items:center}
+#jobList{display:grid;margin:15px 0;gap:7px}
+#phone #jobList button{min-height:61px;text-align:left;justify-content:flex-start;padding:4px 12px;background:#243b47}
+#phone #jobList button b{font-weight:900}
+#phone #jobList button small{display:block;color:#c1d2d9;font-size:13px;font-weight:700;margin-top:3px}
+#phone #jobList button i{color:var(--gold)}
+#phone #jobList button em{margin-left:auto;font-size:16px;color:var(--gold);font-style:normal}
+#phone #jobList button em span{color:#9db5bd}
+#phone .desktopNote{font-size:14px}
+#pauseTip{margin:18px 0 24px}
+#phone #touchPause .homeTools button{padding:0 6px;font-size:15px;gap:6px}
+#phone #touchPause .homeTools{gap:7px}
+#phone #touchPause .homeTools .icon{width:19px}
+#reportMast{text-align:center}
+#reportStars{display:flex;justify-content:center;align-items:center;margin:17px auto 6px;gap:6px;color:var(--gold);filter:drop-shadow(0 3px 2px #04142042)}
+#reportStars .icon{width:40px;height:40px;stroke-width:1.5}
+#reportStars i:nth-child(2){transform:translateY(-6px) scale(1.17)}
+#reportStars .earned{fill:currentColor}
+#reportStars .blank{color:#607681}
+#reportPoints{font-size:18px;font-weight:900;color:#ffdb96}
+#reportTip{display:block;font-size:14px;line-height:1.25;color:#def8ef;margin-top:7px}
+#receipt{margin:17px 0 23px}
+#receipt>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #fff2;font-size:16px}
+#receipt small{display:block;color:#b1c8ce;font-size:13px;margin-top:3px}
+#receipt strong{color:var(--gold);font-size:20px}
+#receipt .precise strong{color:var(--mint)}
+#receipt .rough strong{color:#ff9476}
+#receipt>div:last-child{border-bottom:1px solid #fff2}
+#phone .touchBlock{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;background:#122531}
+#phone .touchBlock b{font-size:24px;letter-spacing:-.5px}
+#loadTrack{width:min(260px,75vw);height:6px;overflow:hidden;background:#324953;border-radius:5px}
+#touchLoad,#graphicsLost{z-index:10}
+#loadTrack i{display:block;height:100%;width:100%;transform-origin:left;background:var(--gold);transform:scaleX(var(--loaded,.06));transition:transform .19s ease-out}
+#touchLoad.warm #loadTrack i{animation:rigging 1.3s ease-out forwards}
+@keyframes rigging{from{transform:scaleX(.05)}to{transform:scaleX(.94)}}
+@media(max-width:359px){
+ #phoneHome{padding-inline:18px}
+ #phone .touchCard{padding:14px}
+ #phone .homeTools{gap:6px}
+ #watchName,#coach{font-size:18px}
+ #nextTip{font-size:14px}
+ #phone #touchPause .homeTools i{display:none}
+}
+@media(max-height:680px) and (orientation:portrait){
+ .touch #phone{--dock:calc(140px + var(--b))}
+ #phoneHome{padding-top:calc(var(--t) + 27px);padding-bottom:calc(var(--b) + 21px)}
+ #phone .touchCard{padding-block:16px}
+ #jobList{gap:5px;margin:12px 0}
+ #phone #jobList button{min-height:53px}
+ #reportStars{margin-top:13px}
+ #receipt{margin:12px 0 15px}
+ #receipt>div{padding:9px 0}
+}
+@media(orientation:landscape) and (max-height:650px){
+ .touch #phone{--dock:calc(88px + var(--b));--topbar:calc(62px + var(--t));--edgeL:calc(var(--l) + 12px);--edgeR:calc(var(--r) + 12px)}
+ #phoneHome{padding:calc(var(--t) + 17px) var(--edgeR) calc(var(--b) + 17px) calc(var(--l) + 24px)}
+ .dawnShade{background:linear-gradient(90deg,#0c1925eb,#10232cc7 31%,#18253100 68%),linear-gradient(0deg,#10242c61,transparent 50%)}
+ #phoneHome header,#homeControls{width:clamp(260px,41vw,374px);margin:0}
+ #phoneHome header{width:min(42vw,89svh)}
+ #watchPort{font-size:12px;letter-spacing:2px;margin-top:7px}
+ #phone .jobDetail{margin-bottom:5px;font-size:11px}
+ #phone .homeTools{margin-top:9px}
+ #phone .brass,#phone #touchAct{height:51px;font-size:18px}
+ #watchName{font-size:19px}
+ #watchHeader{padding:var(--t) var(--edgeR) 0 var(--edgeL);
+    background:radial-gradient(ellipse 48% 120% at 4% 0,#0b1f2aec 0,#0b1f2ac0 52%,#0c202a00 94%),
+               radial-gradient(ellipse 38% 140% at right top,#0c202aec,#0c202a00)}
+  #watchName{ text-shadow:0 1px 4px #061920 }
+  #watchScore{text-shadow:0 1px 4px #081925,0 0 7px #0e2835}
+ #touchConsole{flex-direction:row;justify-content:space-between;gap:13px;padding:5px var(--edgeR) calc(5px + var(--b)) var(--edgeL)}
+ #touchInfo{width:43%;text-align:left;max-width:none;padding-left:4px}
+ #coach{font-size:19px}
+ #nextTip{font-size:14px}
+ #leverHousing{width:56%;max-width:580px}
+ #touchConsole.gauge{gap:12px}
+ #touchConsole.gauge #leverHousing{padding-top:18px}
+ #touchConsole.gauge #touchAct{height:48px}
+ #touchConsole.gauge #brakeGauge{height:10px;top:1px}
+ #touchConsole.gauge #brakeNeedle{height:20px;top:-5px}
+ #touchRadio{left:var(--edgeL);transform:none;max-width:31vw;bottom:calc(var(--dock) + 5px);font-size:13px;padding:6px 9px;gap:5px}
+ #phone #touchMap{display:grid;grid-template-columns:.75fr 1.8fr;grid-template-rows:1fr auto;gap:8px 18px;width:min(100%,728px);padding:14px}
+ #touchMap .sheetHead{flex-direction:column-reverse;align-items:start;justify-content:space-between;gap:8px}
+ #jobList{grid-row:1/3;grid-column:2;grid-template-columns:1fr 1fr;gap:7px;margin:0}
+ #phone #jobList button{min-height:60px;display:grid;gap:5px;grid-template-columns:auto 1fr;padding:7px 9px;font-size:15px}
+ #phone #jobList em{grid-column:1;grid-row:2;line-height:12px;letter-spacing:-1px;font-size:11px}
+ #phone #jobList button>span{grid-row:1/3;grid-column:2}
+ #phone #touchReport{width:min(100%,650px);padding:14px 19px;display:grid;grid-template-columns:44% 1fr;align-items:center;gap:12px 22px}
+ #receipt{margin:0}
+ #receipt>div{font-size:15px;padding:7px 0}
+ #reportStars .icon{width:33px;height:33px}
+ #reportStars{margin:10px 0 3px}
+ #reportActions{grid-column:1/3;display:flex;gap:12px}
+ #reportActions .homeTools{margin:0;flex:1}
+ #phone #nextTouch{width:auto;flex:1.4}
+ #phone #touchPause{width:min(100%,480px);padding:16px}
+ #pauseTip{margin:10px 0 12px}
+ #phone h2{font-size:25px}
+}
+@media(orientation:landscape) and (max-height:339px){
+ #phoneHome header{width:min(44vw,70svh)}
+ #phoneHome{padding-block:calc(var(--t) + 10px) calc(var(--b) + 9px)}
+ #phone .jobDetail{display:none}
+ #jobList{gap:4px}
+ #phone #jobList button{min-height:49px;padding:3px 5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #phone #stopMarker{animation:touchPing 1.46s infinite ease-in-out}
+ #phone .latched #stopMarker{animation:none}
+ @keyframes touchPing{50%{box-shadow:0 0 0 5px #77ffd333,0 0 20px #76e9ac7d}}
+ #phone .touchCard{animation:rise .24s ease-out}
+ @keyframes rise{from{transform:translateY(11px);opacity:.2}}
+ #reportStars i .earned{animation:star .52s ease-out}
+ @keyframes star{from{transform:scale(.1) rotate(-36deg);opacity:.25}68%{transform:scale(1.09)}}
+}

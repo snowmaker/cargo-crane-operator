@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berth 58: Swing Shift · Port of Oakland crane prototype</title>
+<style>
+:root{--bg:#121519;--panel:#1b1f25;--ink:#ebe7df;--mute:#9a9a96;--yel:#f5b301;--red:#e2533a;--grn:#4fbf8a;--blu:#5aa3e6;--line:#2b3038}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+a{color:var(--yel)}
+header{padding:48px 24px 32px;background:linear-gradient(180deg,#2a1d1a 0%,#1a1a20 60%,#121519 100%);border-bottom:6px solid var(--yel)}
+header .wrap,section{max-width:1080px;margin:0 auto}section{padding:44px 24px 8px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--yel);font-weight:700}
+h1{font-size:clamp(36px,6vw,66px);line-height:1;margin:10px 0 14px;font-weight:900;letter-spacing:-.02em}h1 span{color:var(--yel)}
+.lede{font-size:19px;max-width:780px;color:#d8d4ca}
+h2{font-size:28px;margin:0 0 6px;font-weight:800}h2 small{display:block;font-size:13px;color:var(--yel);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:800px}
+nav{position:sticky;top:0;z-index:10;background:#0f1215ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+nav a{padding:12px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap;font-weight:600}nav a:hover{color:var(--yel)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:6px 0;color:#cfcbc2;font-size:15px}
+#game{background:#0d0f12;border:1px solid var(--line);border-radius:12px;padding:12px}
+#cv{width:100%;height:auto;display:block;border-radius:8px;outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{background:#2a2e36;color:var(--ink);border:1px solid #3a3f49;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:14px}
+button:hover{border-color:var(--yel)}button.pri{background:var(--yel);color:#111;border-color:var(--yel)}button.on{background:#13301f;border-color:var(--grn);color:var(--grn)}
+.rb{font-size:13px;padding:6px 10px}.rb.cur{border-color:var(--yel);color:var(--yel)}
+.keys{font-size:13px;color:var(--mute)}kbd{background:#2a2e36;border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px ui-monospace,monospace;color:var(--ink)}
+.rounds .card h3 .n{color:var(--yel);margin-right:6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#2a2e36;color:var(--mute);margin-right:4px}
+.vtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+.vt{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vt img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#222}
+.vt figcaption{padding:12px 14px 14px;font-size:14px;color:#cfcbc2}.vt figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.dec h3{margin:0 0 8px;font-size:17px}.dec h3 .n{color:var(--yel);margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:9px;padding:10px;font-size:14px;color:#bdb9b0;background:#171a1f}
+.opt b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}.opt.rec{border-color:var(--grn)}
+.opt.rec:after{content:"Assistant's pick";display:block;margin-top:6px;font-size:11px;font-weight:800;color:var(--grn);text-transform:uppercase;letter-spacing:.05em}
+footer{max-width:1080px;margin:40px auto;padding:0 24px 60px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header><div class="wrap">
+<div class="kicker">Prototype · Port of Oakland · swing control</div>
+<h1>Berth 58: <span>Swing Shift</span></h1>
+<p class="lede">You drive a ship-to-shore crane in Oakland for one shift, from slack water at dawn to fog at midnight. The ship is already loaded. Each round is a short job card of 1 to 4 moves, and the skill is the rope: stop the swing, land on the corner pins, and keep your moves per hour up.</p>
+</div></header>
+<nav><div class="wrap"><a href="#play">Play</a><a href="#rounds">The shift</a><a href="#brief">Brief</a><a href="#visuals">Visuals</a><a href="#decisions">Design decisions</a><a href="#verdict">Verdict</a></div></nav>
+
+<section id="play">
+<h2><small>Playable prototype</small>Drive the crane</h2>
+<p class="sub">Click the game first so it gets keyboard focus. <kbd>←</kbd><kbd>→</kbd> move the trolley, <kbd>↑</kbd><kbd>↓</kbd> raise and lower, and holding <kbd>Shift</kbd> gives slow, fine control. <kbd>Space</kbd> locks and unlocks the twistlocks (the spreader's grip). Lower onto the glowing box until the spreader rests on it, then lock, lift, travel, cancel the swing, and land inside the dashed outline. The zoomed spreader cam in the corner is where you'll make your landings.<br><b>Advanced:</b> switch <i>Controls</i> to the mouse joystick. Hold the mouse button and drag: the further you drag, the faster the crane moves, like the real joysticks. Left and right move the trolley, down and up move the hoist, and letting go springs it back to center. Lock with Space or a right-click.</p>
+<div id="game">
+<canvas id="cv" width="1000" height="620" tabindex="0"></canvas>
+<div class="row" id="roundBtns"></div>
+<div class="row">
+ <button id="bCtl">Controls: Arrow keys</button>
+ <button id="bAssist">Anti-sway assist: OFF</button>
+ <button id="bRestart">Restart round</button>
+ <span class="keys" style="margin-left:auto">Real speeds: trolley 4 m/s, hoist 2 m/s. Physics runs at 1.5×.</span>
+</div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3>The trick (the same skill as Crane Operator)</h3><p>Accelerate, coast, then start braking. The load swings forward. Wait half a swing and brake again, and it stops dead. The twist on a ship-to-shore crane: <b>a shorter rope swings faster</b>. If you lower while you travel to save time, which real operators do, the rhythm keeps changing under you.</p></div>
+<div class="card"><h3>What gets scored</h3><p>Time, translated into <b>moves per hour</b> (Oakland operators run roughly 25–35), plus <b>bumps</b> (the box clangs into something) and <b>hard landings</b> (lowering faster than 1 m/s at touchdown, or 0.4 m/s for the yacht). You get three stars per round: finish, a clean job, and beating par.</p></div>
+</div>
+</section>
+
+<section id="rounds">
+<h2><small>One shift, five rounds</small>Something changes each round</h2>
+<p class="sub">The ship stays mostly loaded, so each round is only a few moves. Each round changes one thing: wind, the type of load, visibility, or how far the crane has to reach. A full shift takes about 12–15 minutes.</p>
+<div class="grid g3 rounds">
+<div class="card"><h3><span class="n">1</span>Slack water, 6 am</h3><p>No wind and a flat bay. Unload 4 import boxes onto waiting trucks. This round teaches the swing cancel.</p><span class="tag">tutorial</span></div>
+<div class="card"><h3><span class="n">2</span>The 2 pm westerly</h3><p>The Bay's real afternoon wind comes through the Golden Gate in gusts. Load 4 export boxes of almonds and wine onto the deck. The wind pushes the box off its line, so you aim upwind.</p><span class="tag">wind</span></div>
+<div class="card"><h3><span class="n">3</span>Open the hatch</h3><p>Lift a 9 t hatch cover off and set it on the quay. It's light and 5.8 m wide, so it flies like a kite. Then pull 2 boxes out of the hold, where the guide rails help if you're within 0.5 m, and put the lid back on.</p><span class="tag">hatch cover</span><span class="tag">cell guides</span></div>
+<div class="card"><h3><span class="n">4</span>Out of gauge</h3><p>A 40-ft motor yacht on an open rack. It's top-heavy, catches the wind, and has to touch down slower than 0.4 m/s. There's one lift, and everyone on the dock is watching.</p><span class="tag">fragile</span><span class="tag">set piece</span></div>
+<div class="card"><h3><span class="n">5</span>Fog shift, midnight</h3><p>Night fog off the Gate and a long reach to the far row. You can't see the deck, so you fly on the spreader cam and the readouts. The ship also rolls more in the swell.</p><span class="tag">fog</span><span class="tag">instruments</span></div>
+</div>
+</section>
+
+<section id="brief">
+<h2><small>Creative brief</small>Why this version</h2>
+<div class="grid g2">
+<div class="card"><h3>Logline</h3><p>One shift on the cranes that look like AT-ATs. You get short, tense lifts where the rope is the opponent, while the Bay changes around you from dawn to fog.</p></div>
+<div class="card"><h3>Why it fits the SF series</h3><p>The Oakland cranes are among the most recognizable silhouettes in the Bay (Lucas denies they inspired the AT-ATs, and nobody believes him). It's an ordinary job everyone has driven past on the 880 and never seen from the inside. It sits alongside the Zipper, BART and parking simulators.</p></div>
+<div class="card"><h3>The core skill</h3><p>The same half-period swing cancel as Crane Operator, made harder by a rope that keeps changing length and a target that moves (the ship rolls at its berth, and wind pushes the load). Landing on the pins takes centimeter precision: 0.3 m in this prototype.</p></div>
+<div class="card"><h3>Why the rounds are short</h3><p>Because the ship is already loaded, each round is 1–4 moves taking 1–3 minutes. That keeps the identical-box problem from setting in, and each round can change something. It also suits a daily-ship mode: one short shift with a score you can share.</p></div>
+</div>
+</section>
+
+<section id="visuals">
+<h2><small>Visual treatment</small>Carried over from the earlier mockup</h2>
+<p class="sub">These are AI mood frames from earlier in the thread, and they suit this version better than the packing version. The cab view is the hero shot, and the prototype's side view becomes the planning camera. One flaw: the cab frames copied the building crane's lattice boom, and a real ship-to-shore crane has a box girder.</p>
+<div class="vtgrid">
+<figure class="vt"><img src="img/oak_01_cab.jpg" loading="lazy"><figcaption><b>Cab, golden hour</b>The main camera for the final metres of each landing. Physical gauges on the console, no game HUD.</figcaption></figure>
+<figure class="vt"><img src="img/oak_03_wide.jpg" loading="lazy"><figcaption><b>Berth 58</b>The opening shot of the shift and the backdrop for picking rounds.</figcaption></figure>
+<figure class="vt"><img src="img/oak_05_fog.jpg" loading="lazy"><figcaption><b>Round 5: fog shift</b>You fly on instruments, with floodlights cutting cones through the fog.</figcaption></figure>
+<figure class="vt"><img src="img/oak_06_sail.jpg" loading="lazy"><figcaption><b>End of shift</b>The ship you worked sails out under the Golden Gate while your shift report rolls.</figcaption></figure>
+</div>
+</section>
+
+<section id="decisions">
+<h2><small>Key design decisions</small>Where I'd land</h2>
+<div class="dec"><h3><span class="n">1</span>Controls</h3><div class="opts">
+<div class="opt rec"><b>Arrow keys by default (Jared's call)</b>Easy to pick up, and the difficulty feels right. Shift gives fine control.</div>
+<div class="opt rec"><b>Mouse-drag joystick as an advanced option</b>Proportional speed like the real joysticks, for a higher skill ceiling. Gamepad support can follow.</div>
+<div class="opt"><b>Keys only</b>Cheapest, but it caps the skill ceiling.</div></div></div>
+<div class="dec"><h3><span class="n">2</span>Camera</h3><div class="opts">
+<div class="opt"><b>Side view only (prototype)</b>Readable, but flat.</div>
+<div class="opt rec"><b>3D cab view with a picture-in-picture spreader cam</b>You sit in the cab from the anchor frame, and a spreader-cam inset handles precision. The side view is a toggle.</div>
+<div class="opt"><b>Free 3D camera</b>Pretty, but it fights the skill.</div></div></div>
+<div class="dec"><h3><span class="n">3</span>Anti-sway assist</h3><div class="opts">
+<div class="opt rec"><b>Off by default, with a toggle for an easy mode</b>Real ship-to-shore cranes have anti-sway systems, so it's authentic to offer. Scores earned with assist on get a badge.</div>
+<div class="opt"><b>Always off</b>Purist, but it loses casual players in round 1.</div></div></div>
+<div class="dec"><h3><span class="n">4</span>Structure</h3><div class="opts">
+<div class="opt rec"><b>One 5-round shift plus a daily ship</b>The shift is the story, and the daily ship is the reason to come back and share. Rounds can be remixed: wind, cargo, fog, reach.</div>
+<div class="opt"><b>Endless career</b>More content, but it brings back the repetition problem.</div></div></div>
+<div class="dec"><h3><span class="n">5</span>More variety ideas for v1</h3><div class="opts">
+<div class="opt"><b>Twin lift</b>Two 20-ft boxes at once, which tend to rotate (needs the 3D view).</div>
+<div class="opt"><b>Reefer rush</b>Refrigerated boxes have to be plugged in before the timer runs out.</div>
+<div class="opt"><b>Wind-turbine blade</b>An 80 m blade lifted with a spreader bar, where the wind is the boss.</div>
+<div class="opt"><b>Ship bumps the fenders</b>A passing tug's wake rocks the ship at the worst moment.</div></div></div>
+</section>
+
+<section id="verdict">
+<h2><small>Honest verdict</small>Where this leaves us</h2>
+<div class="card"><p>This version has the building crane's best quality, which is skill-based rope physics, plus the theme you want. Short rounds on a ship that's already loaded fix most of the repetition problem. The risk is the same as with any game built on swing control: if the feel of the first 30 seconds isn't right, nothing else matters. That's exactly what this prototype is for. Play round 1 with assist off, then on, and tell me if the controls feel too floaty, too twitchy, or about right. The pars are my estimates and haven't been tuned with real players yet.</p></div>
+</section>
+<footer>Prototype by Jared's AI assistant · pendulum with variable rope length: φ'' = −(g·sinφ + a·cosφ − F_wind·cosφ + 2L′φ′)/L</footer>
+
+<script>
+(()=>{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,S=11,OX=330,WY=410,TZ=31,G=9.81,BW=2.5,TH=2.6,LANES=[20.5,24.5,28.5],PANEL=[-5.8,0,5.8];
+const COLS=['#2f6fb0','#c4472f','#3f8f5a','#8a8f96','#d0812e','#6b4f9c','#1f8a8a','#b23a5a'];
+const DR=4.6; // draft
+let R,keys={},assist=false,roundIdx=0,results=[],mouseMode=false,joy=null;const JR=90;
+const ROUNDS=[
+ {name:'Slack water, 6 am',sky:'dawn',wind:0,swell:.25,par:150,setup:r=>{deck(r,[2,3,4,3,3,4,3,3,2]);trucks(r,[null,null,null]);
+   r.moves=[mv(top(r,'deck',1),{k:'truck',lane:2},'Deck row 1 → truck lane 3'),mv(top(r,'deck',-2),{k:'truck',lane:1},'Deck row −2 → truck lane 2'),mv(top(r,'deck',3),{k:'truck',lane:0},'Deck row 3 → truck lane 1'),mv(top(r,'deck',-4),{k:'truck',lane:2},'Far row −4 → truck lane 3')];}},
+ {name:'The 2 pm westerly',sky:'day',wind:1,swell:.35,par:190,setup:r=>{deck(r,[1,2,3,2,3,3,2,2,1]);const b=[box(22,'Almonds'),box(20,'Wine'),box(24,'Almonds')];trucks(r,b);
+   r.moves=[mv(b[0],{k:'deck',c:-3},'Truck 1 → deck row −3'),mv(b[1],{k:'deck',c:2},'Truck 2 → deck row 2'),mv(b[2],{k:'deck',c:-1},'Truck 3 → deck row −1')];
+   r.later=[box(18,'Wine')];r.moves.push({pickLater:0,goal:{k:'deck',c:4},label:'Next truck → deck row 4'});}},
+ {name:'Open the hatch',sky:'day',wind:.45,swell:.3,par:260,setup:r=>{deck(r,[2,3,3,0,0,0,3,3,2]);trucks(r,[null,null,null]);
+   const cov=r.covers[1];r.moves=[mv(cov,{k:'quay',x:41},'Hatch cover → quay behind the legs'),mv(top(r,'hold',0),{k:'truck',lane:0},'Hold row 0 → truck lane 1'),mv(top(r,'hold',1),{k:'truck',lane:2},'Hold row 1 → truck lane 3'),mv(cov,{k:'cover',p:1},'Hatch cover → back on the hatch')];}},
+ {name:'Out of gauge',sky:'gold',wind:.6,swell:.3,par:75,setup:r=>{deck(r,[3,3,4,0,0,0,4,3,3]);const y={id:uid(),type:'yacht',w:4.2,h:3.8,wt:18,windK:.55,col:'#f3f1ea'};trucks(r,[null,y,null]);
+   r.moves=[mv(y,{k:'deck',c:0},'Motor yacht → onto the hatch (touch down < 0.4 m/s)')];}},
+ {name:'Fog shift, midnight',sky:'night',wind:.3,swell:.6,fog:true,par:170,setup:r=>{deck(r,[4,3,3,2,3,4,3,3,2]);trucks(r,[null,null,null]);
+   r.moves=[mv(top(r,'deck',-4),{k:'truck',lane:0},'Far row −4 → truck lane 1'),mv(top(r,'deck',2),{k:'truck',lane:2},'Deck row 2 → truck lane 3'),mv(top(r,'deck',-1),{k:'truck',lane:1},'Deck row −1 → truck lane 2')];}}
+];
+let _id=1;const uid=()=>_id++;
+let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+function box(wt,cargo){return{id:uid(),type:'box',w:BW,h:TH,wt:wt||12+Math.round(rnd()*14),windK:.15,col:COLS[Math.floor(rnd()*COLS.length)],cargo}}
+function mv(o,goal,label){return{pick:o,goal,label}}
+function deck(r,h){for(let c=-4;c<=4;c++){r.deck[c]=[];for(let i=0;i<h[c+4];i++)r.deck[c].push(box())}}
+function trucks(r,objs){r.trucks=LANES.map((x,i)=>({x,obj:objs[i]||null,present:true,off:0,leaving:false}))}
+function top(r,k,c){const a=k==='deck'?r.deck[c]:r.hold[c];return a[a.length-1]}
+function newRound(i){
+ rs=1234+i*77;roundIdx=i;const D=ROUNDS[i];
+ R={D,deck:{},hold:{},covers:PANEL.map(()=>({id:uid(),type:'cover',w:5.7,h:.8,wt:9,windK:.65,col:'#6b7380'})),quay:[],trucks:[],moves:[],mi:0,
+  xt:24.5,v:0,L:TZ-4.6-.3-2,Lv:0,phi:0,phiv:0,carry:null,landed:false,t:0,started:false,bumps:0,hard:0,msg:'',msgT:0,done:false,th:0,M0:0,later:[],flash:0};
+ for(let c=-3;c<=3;c++){R.hold[c]=[];for(let k=0;k<3;k++)R.hold[c].push(box())}
+ D.setup(R);R.M0=moment();updateRoundBtns();
+ say('Round '+(i+1)+': '+D.name+'. '+R.moves[0].label,6);
+}
+function moment(){let M=0;for(let c=-4;c<=4;c++)for(const o of R.deck[c])M+=o.wt*c*BW;for(let c=-3;c<=3;c++)for(const o of R.hold[c])M+=o.wt*c*BW;R.covers.forEach((o,p)=>{if(o)M+=o.wt*PANEL[p]});return M}
+function say(m,t){R.msg=m;R.msgT=t||3}
+function cur(){return R.moves[R.mi]}
+function pickObj(){const m=cur();if(!m)return null;if(m.pick)return m.pick;if(m.pickLater!==undefined){return R.later[m.pickLater]}return null}
+// ---------- geometry
+const toW=(xs,zs)=>({x:xs+ (zs-DR)*Math.sin(R.th), z:(zs-DR)*Math.cos(R.th)-xs*Math.sin(R.th)});
+const shipZ=(xs,zs)=>toW(xs,zs).z;
+function panelOf(c){return c<=-2?0:c>=2?2:1}
+function deckTop(c){return 10.2+R.deck[c].length*TH}
+function holdTop(c){return 1+R.hold[c].length*TH}
+function wind(){const D=R.D;if(!D.wind)return 0;const t=R.t;return D.wind*(1.1+.7*Math.sin(t*.31)+.45*Math.sin(t*1.07+1)+.25*Math.sin(t*2.3))}
+// highest surface under [x0,x1] for object obj (null = empty spreader)
+function surfaceUnder(x0,x1,obj){
+ let best=-2,what='water';const ov=(a0,a1)=>Math.min(x1,a1)-Math.max(x0,a0);
+ const xm=(x0+x1)/2,wide=obj&&obj.type!=='box';
+ for(let c=-4;c<=4;c++){const cx=c*BW;if(ov(cx-BW/2,cx+BW/2)<=0.12)continue;let zs;
+  if(R.deck[c].length||Math.abs(c)===4)zs=deckTop(c);
+  else{const p=panelOf(c);if(R.covers[p]&&R.covers[p].where!=='off')zs=10.2;
+   else if(wide)zs=9.4;
+   else{const nc=Math.round(xm/BW);zs=(nc===c&&Math.abs(xm-c*BW)<0.5)?holdTop(c):10.2}}
+  const z=shipZ(cx,zs);if(z>best){best=z;what={k:'ship',c,zs}}}
+ if(ov(-12.2,-11.25)>0){const z=shipZ(-11.7,10.6);if(z>best){best=z;what='rail'}}
+ if(ov(11.25,12.2)>0){const z=shipZ(11.7,10.6);if(z>best){best=z;what='rail'}}
+ if(ov(12.7,70)>0&&3>best){best=3;what='quay'}
+ R.trucks.forEach((t,i)=>{if(!t.present||t.leaving)return;if(ov(t.x-1.4,t.x+1.4)>0.1){const z=4.6+(t.obj&&t.obj!==R.carry?t.obj.h:0);if(z>best){best=z;what={k:'truck',lane:i}}}});
+ for(const q of R.quay){if(ov(q.x-q.o.w/2,q.x+q.o.w/2)>0.1){const z=3+q.o.h;if(z>best){best=z;what={k:'quayobj'}}}}
+ return{z:best,what};
+}
+function goalPos(g,obj){
+ if(g.k==='truck')return{x:LANES[g.lane],z:4.6};
+ if(g.k==='quay')return{x:g.x,z:3};
+ if(g.k==='deck'){const w=toW(g.c*BW,deckTop(g.c));return{x:w.x,z:w.z}}
+ if(g.k==='cover'){const w=toW(PANEL[g.p],9.4);return{x:w.x,z:w.z}}
+}
+// where an object currently rests (for grab)
+function objRest(o){
+ for(let c=-4;c<=4;c++){const i=R.deck[c].indexOf(o);if(i>=0){if(i!==R.deck[c].length-1)return null;const w=toW(c*BW,10.2+TH*i);return{x:w.x,z:w.z,rm:()=>R.deck[c].pop()}}}
+ for(let c=-3;c<=3;c++){const i=R.hold[c].indexOf(o);if(i>=0){if(i!==R.hold[c].length-1)return null;const w=toW(c*BW,1+TH*i);return{x:w.x,z:w.z,rm:()=>R.hold[c].pop(),hold:c}}}
+ const p=R.covers.indexOf(o);if(p>=0&&o.where!=='off'){const w=toW(PANEL[p],9.4);return{x:w.x,z:w.z,rm:()=>{o.where='off'}}}
+ for(const t of R.trucks)if(t.obj===o&&!t.leaving)return{x:t.x,z:4.6,rm:()=>{t.obj=null;t.leaving=true}};
+ for(const q of R.quay)if(q.o===o)return{x:q.x,z:3,rm:()=>{R.quay.splice(R.quay.indexOf(q),1)}};
+ return null;
+}
+function hook(){return{x:R.xt+R.L*Math.sin(R.phi),z:TZ-R.L*Math.cos(R.phi)}}
+// ---------- input
+addEventListener('keydown',e=>{if(document.activeElement!==cv)return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Shift')keys.Shift=true;if(e.key===' '&&!e.repeat)space();if(e.key==='Enter'&&R.done)nextRound()});
+addEventListener('keyup',e=>{keys[e.key]=false;if(e.key==='Shift')keys.Shift=false});
+cv.addEventListener('click',()=>{cv.focus();if(R.done&&!joy)nextRound()});
+const cpos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+cv.addEventListener('pointerdown',e=>{cv.focus();if(!mouseMode||R.done)return;const p=cpos(e);joy={x0:p.x,y0:p.y,x:p.x,y:p.y};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!joy)return;const p=cpos(e);joy.x=p.x;joy.y=p.y});
+const jend=()=>{if(joy)setTimeout(()=>{joy=null},0)};cv.addEventListener('pointerup',jend);cv.addEventListener('pointercancel',jend);
+cv.addEventListener('contextmenu',e=>{if(mouseMode){e.preventDefault();space()}});
+function space(){
+ if(R.done)return;
+ const h=hook();
+ if(!R.carry){
+  const o=pickObj();if(!o){return}
+  const rest=objRest(o);if(!rest){say('That box is blocked.');return}
+  const top=rest.z+o.h,sb=h.z-.3;
+  if(Math.abs(h.x-rest.x)<0.35&&sb-top<0.35&&sb-top>-0.3){
+   if(Math.abs(R.v)>0.4){say('Trolley still moving. Stop over the box before you lock.');return}
+   rest.rm();R.carry=o;R.landed=false;R.L=TZ-top-.3;R.phi=Math.asin(Math.max(-.9,Math.min(.9,(rest.x-R.xt)/R.L)));R.phiv=0;R.started=true;
+   if(o.type==='cover')R.covers.forEach(c=>{if(c===o)c.where='off'});
+   say('🔒 Locked. Lift clear of the stacks before you travel.');
+  }else{
+   const dx=h.x-rest.x;say(Math.abs(dx)>=0.35?`Not lined up: ${Math.abs(dx).toFixed(2)} m ${dx>0?'right':'left'} of the box.`:'Lower until the spreader sits on the box.');
+  }
+ }else{
+  if(!R.landed){say("Can't unlock with the load in the air.");return}
+  const m=cur(),gp=goalPos(m.goal,R.carry),off=Math.abs(hook().x-gp.x);
+  place(R.carry,m.goal);R.carry=null;R.landed=false;R.L-=0.3;
+  say(`✓ Seated, ${off.toFixed(2)} m off center.`,2.5);R.flash=1;
+  R.mi++;if(R.mi>=R.moves.length)finish();else{say(`✓ Seated (${off.toFixed(2)} m). Next: ${cur().label}`,4);if(cur().pickLater!==undefined){const t=R.trucks.find(t=>!t.obj);if(t){t.obj=R.later[cur().pickLater];t.leaving=false;t.off=30;t.present=true;t.arriving=true}}}
+ }
+}
+function place(o,g){
+ if(g.k==='truck'){const t=R.trucks[g.lane];t.obj=o;setTimeout(()=>{t.leaving=true},500)}
+ else if(g.k==='quay')R.quay.push({o,x:g.x});
+ else if(g.k==='deck')R.deck[g.c].push(o);
+ else if(g.k==='cover'){o.where='on'}
+}
+function finish(){
+ R.done=true;const t=R.t,mph=R.moves.length/(t/3600);const stars=1+(R.bumps<=1&&R.hard===0?1:0)+(t<=R.D.par?1:0);
+ R.res={t,mph,stars};results[roundIdx]=R.res;updateRoundBtns();
+}
+function nextRound(){newRound((roundIdx+1)%ROUNDS.length)}
+// ---------- physics
+function step(dt){
+ if(R.msgT>0)R.msgT-=dt;R.flash=Math.max(0,R.flash-dt);
+ const D=R.D;const fine=keys.Shift;
+ let u=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),h=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);let prop=false;
+ if(mouseMode&&joy){const jx=Math.max(-1,Math.min(1,(joy.x-joy.x0)/JR)),jy=Math.max(-1,Math.min(1,(joy.y-joy.y0)/JR));const dz=v=>Math.abs(v)<0.06?0:Math.sign(v)*((Math.abs(v)-0.06)/0.94)**1.6;u=dz(jx);h=dz(jy);prop=true}
+ if((u||h)&&!R.started)R.started=true;if(R.started&&!R.done)R.t+=dt;
+ // trolley
+ const vmax=(fine&&!prop)?0.5:4,A=(fine&&!prop)?0.8:1.0;const want=u*vmax;const dv=Math.max(-A*dt,Math.min(A*dt,want-R.v));const a=dv/dt;R.v+=dv;R.xt+=R.v*dt;
+ if(R.xt<-19){R.xt=-19;R.v=0}if(R.xt>48){R.xt=48;R.v=0}
+ // hoist
+ const lmax=R.carry?((fine&&!prop)?0.3:1.6):((fine&&!prop)?0.4:2.5);const lw=h*lmax;R.Lv+=Math.max(-3*dt,Math.min(3*dt,lw-R.Lv));
+ if(R.landed&&R.Lv>0)R.Lv=0;
+ R.L+=R.Lv*dt;if(R.L<2.5){R.L=2.5;R.Lv=0}
+ // ship roll + heel
+ const heel=(moment()-R.M0)/22000;R.th=heel+(D.swell*Math.PI/180)*Math.sin(R.t*2*Math.PI/9+.5)+(D.swell*.4*Math.PI/180)*Math.sin(R.t*2*Math.PI/3.7);
+ // pendulum
+ const o=R.carry;const aw=o?wind()*o.windK*(1+(o.type!=='box'?0.6:0)):wind()*0.05;
+ if(!R.landed){
+  const c=assist?1.6:0.035;
+  const acc=(-G*Math.sin(R.phi)-a*Math.cos(R.phi)+aw*Math.cos(R.phi)-2*R.Lv*R.phiv)/R.L-c*R.phiv;
+  R.phiv+=acc*dt;R.phi+=R.phiv*dt;
+ }
+ // contacts
+ const hk=hook();const w=o?o.w:2.45,hh=o?o.h:0;const bot=hk.z-.3-hh;
+ // cell guides
+ if(o&&o.type==='box'){const nc=Math.round(hk.x/BW);if(Math.abs(nc)<=3){const p=panelOf(nc);const cov=R.covers[p];const open=!cov||cov.where==='off';
+   const rim=shipZ(nc*BW,10.2);if(open&&!R.deck[nc].length&&bot<rim-0.05&&Math.abs(hk.x-nc*BW)<0.9){const xc=toW(nc*BW,5).x;const s=Math.max(-.95,Math.min(.95,(xc-R.xt)/R.L));R.phi=Math.asin(s);R.phiv*=0.5;}}}
+ const su=surfaceUnder(hk.x-w/2,hk.x+w/2,o);
+ if(bot<su.z){
+  const pen=su.z-bot;
+  if(!o){R.L-=pen;R.phiv*=0.6;if(R.Lv>0)R.Lv=0;}
+  else{
+   const m=cur();const gp=goalPos(m.goal,o);const vx=R.v+R.L*R.phiv*Math.cos(R.phi);
+   const tol=m.goal.k==='quay'?1.2:m.goal.k==='cover'?0.45:0.3;const onGoal=Math.abs(su.z-gp.z)<0.35&&Math.abs(hk.x-gp.x)<tol&&Math.abs(vx)<0.5;
+   if(onGoal){
+    if(!R.landed){const lim=o.type==='yacht'?0.4:1.0;if(R.Lv>lim){R.hard++;say(`💥 Hard landing (${R.Lv.toFixed(1)} m/s). The lashers wince.`,3)}else say('Landed. Press Space to unlock.',3);R.landed=true}
+    R.L-=pen;R.Lv=Math.min(R.Lv,0);R.phiv=0;
+   }else if(R.Lv<=0.05&&Math.abs(vx)<0.3&&pen<0.4){R.L-=pen;
+   }else{
+    R.L-=pen+0.15;R.Lv=Math.min(0,R.Lv);
+    if(R._bumpCD<=0||R._bumpCD===undefined){R.bumps++;R._bumpCD=2;const off=hk.x-gp.x;
+     say(su.what==='water'?'🌊 That was the Bay. Lift it out!':Math.abs(su.z-gp.z)<0.35&&Math.abs(off)<2?`CLANG. Missed the pins by ${Math.abs(off).toFixed(2)} m${Math.abs(vx)>=0.5?' and still swinging':''}.`:'CLANG! You hit a stack. Lift higher before you travel.',3);
+     R.phiv=-R.phiv*0.4+(Math.random()-.5)*0.04}
+   }
+  }
+ }else if(R.landed&&bot>su.z+0.05){R.landed=false}
+ if(R._bumpCD>0)R._bumpCD-=dt;
+ // trucks
+ for(const t of R.trucks){if(t.leaving){t.off+=dt*6;if(t.off>40){t.present=false}}if(t.arriving){t.off=Math.max(0,t.off-dt*8);if(t.off===0)t.arriving=false}}
+}
+// ---------- drawing
+function bg(){
+ const D=R.D;const sk=ctx.createLinearGradient(0,0,0,WY);
+ const pal={dawn:['#3a4a6b','#d9a07a','#f5d3a0'],day:['#5a86b8','#a9c4dc','#e8e2cf'],gold:['#2b3350','#c9765a','#f2b36b'],night:['#05070c','#0e1522','#1d2533']}[D.sky];
+ sk.addColorStop(0,pal[0]);sk.addColorStop(.6,pal[1]);sk.addColorStop(1,pal[2]);ctx.fillStyle=sk;ctx.fillRect(0,0,W,WY);
+ const sil=D.sky==='night'?'rgba(120,130,150,.25)':'rgba(70,60,80,.5)';ctx.fillStyle=sil;
+ for(const[x,h]of[[20,30],[34,48],[46,38],[58,70],[70,52],[84,90],[96,60],[108,44],[122,36],[150,62]])ctx.fillRect(x,WY-h-8,11,h+8);
+ ctx.beginPath();ctx.moveTo(130,WY-8);ctx.lineTo(137,WY-100);ctx.lineTo(144,WY-8);ctx.fill();
+ ctx.strokeStyle=sil;ctx.lineWidth=1.5;for(const x of[190,260,330])ctx.fillRect(x-2,WY-70,4,70);
+ ctx.beginPath();ctx.moveTo(165,WY-22);ctx.quadraticCurveTo(178,WY-20,190,WY-70);ctx.quadraticCurveTo(225,WY-20,260,WY-70);ctx.quadraticCurveTo(295,WY-20,330,WY-70);ctx.quadraticCurveTo(360,WY-20,380,WY-22);ctx.stroke();ctx.fillRect(165,WY-22,215,2);
+ if(D.sky==='night'){ctx.fillStyle='rgba(255,220,150,.6)';for(let x=170;x<380;x+=9)ctx.fillRect(x,WY-23,1.5,1.5)}
+ for(const[x,sc]of[[790,.5],[900,.45]]){ctx.save();ctx.translate(x,WY-25);ctx.scale(sc,sc);ctx.fillStyle=D.sky==='night'?'rgba(200,200,200,.12)':'rgba(230,230,225,.35)';ctx.fillRect(-30,-240,8,240);ctx.fillRect(30,-240,8,240);ctx.fillRect(-120,-250,220,10);ctx.beginPath();ctx.moveTo(-30,-250);ctx.lineTo(0,-300);ctx.lineTo(38,-250);ctx.fill();ctx.restore()}
+ const wg=ctx.createLinearGradient(0,WY,0,H);wg.addColorStop(0,D.sky==='night'?'#141c2a':'#3c4a63');wg.addColorStop(1,'#0c111a');ctx.fillStyle=wg;ctx.fillRect(0,WY,W,H-WY);
+ ctx.strokeStyle='rgba(255,220,170,.13)';ctx.lineWidth=1;for(let i=0;i<28;i++){const y=WY+6+i*5.2;const o=(R.t*10+i*37)%60;ctx.beginPath();for(let x=-60+o;x<W;x+=60){ctx.moveTo(x,y);ctx.lineTo(x+16+(i%3)*6,y)}ctx.stroke()}
+}
+function rect(x,z,w,h){ctx.fillRect(x,z,w,h)}
+function drawObj(o,x,z,rot,hl){ // x center, z bottom (world m, y-up)
+ ctx.save();ctx.translate(x,z);if(rot)ctx.rotate(-rot);
+ if(o.type==='box'){ctx.fillStyle=o.col;rect(-o.w/2+.04,0,o.w-.08,o.h-.04);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=.04;for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(-o.w/2+i*o.w/6,.15);ctx.lineTo(-o.w/2+i*o.w/6,o.h-.2);ctx.stroke()}ctx.fillStyle='rgba(0,0,0,.35)';rect(-o.w/2+.04,0,.12,o.h-.04);rect(o.w/2-.16,0,.12,o.h-.04);}
+ else if(o.type==='cover'){ctx.fillStyle=o.col;rect(-o.w/2,0,o.w,o.h);ctx.fillStyle='#4c535e';for(let i=-2;i<=2;i++)rect(i*1.1-.05,.05,.1,o.h-.1);ctx.fillStyle='#f5b301';rect(-o.w/2,o.h-.12,o.w,.12)}
+ else if(o.type==='yacht'){ctx.fillStyle='#7a4a2a';rect(-1.25,0,2.5,.5);ctx.fillRect(-1.25,0,.18,1.6);ctx.fillRect(1.07,0,.18,1.6);
+  ctx.fillStyle=o.col;ctx.beginPath();ctx.moveTo(-2.1,1.4);ctx.lineTo(2.1,1.4);ctx.lineTo(1.4,.55);ctx.lineTo(-1.4,.55);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1d3d66';rect(-2.1,1.3,4.2,.18);ctx.fillStyle='#e9e6dc';rect(-1.3,1.4,2.4,1.2);ctx.fillStyle='#2b3a4a';rect(-1.1,2.0,2.0,.4);ctx.fillStyle='#e9e6dc';rect(-.7,2.6,1.3,.7);ctx.fillStyle='#ccc';rect(.1,3.3,.06,.5)}
+ if(hl){ctx.strokeStyle=`rgba(245,179,1,${.55+.45*Math.sin(R.t*6)})`;ctx.lineWidth=.14;ctx.strokeRect(-o.w/2-.1,-.05,o.w+.2,o.h+.15)}
+ ctx.restore();
+}
+function world(){ // assumes transform: meters, y-up
+ const D=R.D,po=pickObj();
+ // quay
+ ctx.fillStyle='#4a4a4c';rect(12.7,-20,70,23);ctx.fillStyle='#5c5c5e';rect(12.7,2.3,70,.7);ctx.fillStyle='#e8c33a';rect(12.7,-20,.4,23);
+ ctx.fillStyle='#2a2a2a';for(let x=13.5;x<70;x+=2.7)rect(x,1.7,1.2,.35);
+ for(const x of[17,33]){ctx.fillStyle='#555';rect(x-1.2,3,2.4,.8)}
+ // quay objects
+ for(const q of R.quay)drawObj(q.o,q.x,3,0,q.o===po&&!R.carry);
+ // trucks
+ R.trucks.forEach((t,i)=>{if(!t.present)return;const x=t.x;ctx.save();ctx.globalAlpha=Math.max(0,1-t.off/30);ctx.fillStyle='#c9c4b8';rect(x-1.1,3.9,2.2,2.6);ctx.fillStyle='#7a9bb5';rect(x-.85,5.3,1.7,.8);ctx.fillStyle='#333';rect(x-1.3,4.25,2.6,.35);ctx.fillStyle='#111';rect(x-1.25,3,.5,1.25);rect(x+.75,3,.5,1.25);ctx.fillStyle='#e8c33a';rect(x-1.3,4.25,.25,.35);rect(x+1.05,4.25,.25,.35);if(t.obj&&t.obj!==R.carry)drawObj(t.obj,x,4.6,0,t.obj===po&&!R.carry);ctx.restore();});
+ // ship
+ ctx.save();ctx.rotate(-R.th);ctx.translate(0,-DR);
+ ctx.fillStyle='#262a31';ctx.beginPath();ctx.moveTo(-12.2,10.6);ctx.lineTo(12.2,10.6);ctx.lineTo(12.2,2);ctx.quadraticCurveTo(12,0,10,0);ctx.lineTo(-10,0);ctx.quadraticCurveTo(-12,0,-12.2,2);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#9b2f22';ctx.beginPath();ctx.moveTo(-12.2,DR);ctx.lineTo(12.2,DR);ctx.lineTo(12.2,2);ctx.quadraticCurveTo(12,0,10,0);ctx.lineTo(-10,0);ctx.quadraticCurveTo(-12,0,-12.2,2);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#14171c';rect(-8.75,1,17.5,9.2);
+ ctx.fillStyle='#2e333b';for(let c=-3;c<=4;c++)rect(c*BW-1.25-.04,1,.08,9.2);
+ for(let c=-3;c<=3;c++)R.hold[c].forEach((o,i)=>drawObj(o,c*BW,1+TH*i,0,o===po&&!R.carry));
+ R.covers.forEach((o,p)=>{if(o&&o.where!=='off')drawObj(o,PANEL[p],9.4,0,o===po&&!R.carry)});
+ ctx.fillStyle='#3d424b';rect(-12.2,10.6,.9,3.6);rect(11.3,10.6,.9,3.6);
+ for(let c=-4;c<=4;c++)R.deck[c].forEach((o,i)=>drawObj(o,c*BW,10.2+TH*i,0,o===po&&!R.carry));
+ // goal ghost
+ const m=cur();if(m&&!R.done){const g=m.goal;let gx,gz,gw=(R.carry||pickObj()||{w:BW}).w,gh=(R.carry||pickObj()||{h:TH}).h;
+  if(g.k==='deck'){gx=g.c*BW;gz=deckTop(g.c)}else if(g.k==='cover'){gx=PANEL[g.p];gz=9.4}
+  if(gx!==undefined){ctx.setLineDash([.4,.3]);ctx.strokeStyle='rgba(120,255,170,.9)';ctx.lineWidth=.12;ctx.strokeRect(gx-gw/2,gz,gw,gh);ctx.setLineDash([]);ctx.fillStyle='rgba(120,255,170,.9)';rect(gx-gw/2-.1,gz-.05,.35,.12);rect(gx+gw/2-.25,gz-.05,.35,.12)}}
+ ctx.restore();
+ if(m&&!R.done&&(m.goal.k==='truck'||m.goal.k==='quay')){const gp=goalPos(m.goal);const o=R.carry||pickObj();ctx.setLineDash([.4,.3]);ctx.strokeStyle='rgba(120,255,170,.9)';ctx.lineWidth=.12;ctx.strokeRect(gp.x-o.w/2,gp.z,o.w,o.h);ctx.setLineDash([])}
+ // crane
+ const yG=TZ+1.2;ctx.fillStyle='#f0efe9';for(const x of[17,33])rect(x-.45,3.6,.9,yG-3.6);
+ ctx.strokeStyle='#cfcdc4';ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(17,12);ctx.lineTo(33,12);ctx.moveTo(17,22);ctx.lineTo(33,22);ctx.moveTo(17,12);ctx.lineTo(33,22);ctx.stroke();
+ ctx.fillStyle='#f0efe9';rect(-20,yG,72,1.1);ctx.strokeStyle='#d2d0c8';ctx.lineWidth=.08;for(let x=-20;x<52;x+=2.2){ctx.beginPath();ctx.moveTo(x,yG+1.1);ctx.lineTo(x+1.1,yG);ctx.lineTo(x+2.2,yG+1.1);ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(21,yG+1.1);ctx.lineTo(25,yG+13);ctx.lineTo(29,yG+1.1);ctx.lineTo(27.4,yG+1.1);ctx.lineTo(25,yG+10);ctx.lineTo(22.6,yG+1.1);ctx.fill();
+ ctx.strokeStyle='#d6d4cb';ctx.lineWidth=.14;ctx.beginPath();ctx.moveTo(25,yG+13);ctx.lineTo(-15,yG+1.1);ctx.moveTo(25,yG+13);ctx.lineTo(3,yG+1.1);ctx.moveTo(25,yG+13);ctx.lineTo(50,yG+1.1);ctx.stroke();
+ ctx.fillStyle='#e2533a';rect(36,yG+1.1,12,2.2);
+ // trolley/cab
+ ctx.fillStyle='#f5b301';rect(R.xt-1.5,yG-.7,3,.7);ctx.fillStyle='#e8e6de';rect(R.xt-1.2,yG-2.2,1.9,1.5);ctx.fillStyle='rgba(120,180,220,.85)';rect(R.xt-1,yG-1.9,1.5,.9);
+ // ropes & spreader
+ const hk=hook();const sw=R.carry?R.carry.w:2.45;
+ ctx.strokeStyle='#111';ctx.lineWidth=.09;ctx.beginPath();ctx.moveTo(R.xt-.6,TZ);ctx.lineTo(hk.x-.9,hk.z);ctx.moveTo(R.xt+.6,TZ);ctx.lineTo(hk.x+.9,hk.z);ctx.stroke();
+ ctx.save();ctx.translate(hk.x,hk.z);ctx.rotate(-R.phi*.25);ctx.fillStyle='#f5b301';rect(-sw/2-.1,-.3,sw+.2,.3);ctx.fillStyle='#333';rect(-sw/2-.1,-.42,.25,.12);rect(sw/2-.15,-.42,.25,.12);
+ ctx.fillStyle=R.carry?'#4fbf8a':'#e2533a';rect(-.2,0,.4,.25);ctx.restore();
+ if(R.carry){if(R.carry.type==='yacht'){ctx.strokeStyle='#222';ctx.lineWidth=.05;ctx.beginPath();ctx.moveTo(hk.x-1.2,hk.z-.3);ctx.lineTo(hk.x-1.25,hk.z-.3-R.carry.h+1.6);ctx.moveTo(hk.x+1.2,hk.z-.3);ctx.lineTo(hk.x+1.25,hk.z-.3-R.carry.h+1.6);ctx.stroke()}
+  drawObj(R.carry,hk.x,hk.z-.3-R.carry.h,R.landed?0:R.phi*.25,false)}
+}
+function inset(){
+ const iw=300,ih=196,ix=W-iw-10,iy=H-ih-10,Z=34;const hk=hook();const o=R.carry;
+ let cx=hk.x,cz=hk.z-.3-(o?o.h:0);const m=cur();if(m&&R.carry){const gp=goalPos(m.goal,o);cz=(cz+gp.z)/2;}
+ ctx.save();ctx.beginPath();ctx.rect(ix,iy,iw,ih);ctx.clip();ctx.fillStyle=R.D.sky==='night'?'#0b1018':'#2a3240';ctx.fillRect(ix,iy,iw,ih);
+ ctx.setTransform(Z,0,0,-Z,ix+iw/2-cx*Z,iy+ih/2+cz*Z);world();ctx.setTransform(1,0,0,1,0,0);
+ if(R.D.fog){ctx.fillStyle='rgba(170,180,190,.25)';ctx.fillRect(ix,iy,iw,ih)}
+ ctx.restore();ctx.strokeStyle='#f5b301';ctx.lineWidth=2;ctx.strokeRect(ix,iy,iw,ih);
+ ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(ix,iy,118,18);ctx.fillStyle='#f5b301';ctx.font='bold 11px ui-monospace,monospace';ctx.fillText('SPREADER CAM ×3',ix+6,iy+13);
+}
+function hud(){
+ const m=cur();const hk=hook();const o=R.carry;
+ // job card
+ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(10,10,330,30+R.moves.length*17);
+ ctx.fillStyle='#f5b301';ctx.font='bold 12px ui-monospace,monospace';ctx.fillText(`ROUND ${roundIdx+1} · ${R.D.name.toUpperCase()}`,18,28);
+ ctx.font='11px ui-monospace,monospace';R.moves.forEach((mv,i)=>{ctx.fillStyle=i<R.mi?'#4fbf8a':i===R.mi?'#fff':'#888';ctx.fillText((i<R.mi?'✓ ':i===R.mi?'▶ ':'  ')+mv.label,18,46+i*17)});
+ // readouts
+ const bx=W-250,by=10;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(bx,by,240,128);ctx.font='12px ui-monospace,monospace';
+ let dx='–',dz='–';if(m){const tgt=o?goalPos(m.goal,o):(()=>{const p=pickObj();const r=p&&objRest(p);return r?{x:r.x,z:r.z+p.h}:null})();if(tgt){const ddx=hk.x-tgt.x;dx=(ddx>=0?'+':'')+ddx.toFixed(2)+' m';const b=hk.z-.3-(o?o.h:0);dz=(b-tgt.z).toFixed(1)+' m';ctx.fillStyle=Math.abs(ddx)<0.3?'#4fbf8a':'#ddd'}}
+ const sway=R.phi*180/Math.PI;
+ const lines=[['TIME',fmt(R.t)+'  par '+fmt(R.D.par)],['Δx TO TARGET',dx],['HEIGHT ABOVE',dz],['SWAY',(sway>=0?'+':'')+sway.toFixed(1)+'°'],['HOIST',(R.Lv>0?'▼':R.Lv<0?'▲':' ')+Math.abs(R.Lv).toFixed(1)+' m/s'],['WIND',R.D.wind?Math.round(wind()*9)+' kt W':'calm'],['BUMPS / HARD',R.bumps+' / '+R.hard]];
+ lines.forEach(([k,v],i)=>{ctx.fillStyle='#999';ctx.fillText(k,bx+8,by+18+i*16);ctx.fillStyle=k==='SWAY'?(Math.abs(sway)<1?'#4fbf8a':Math.abs(sway)<4?'#f5b301':'#e2533a'):k==='Δx TO TARGET'&&dx!=='–'&&Math.abs(parseFloat(dx))<0.3?'#4fbf8a':'#eee';ctx.fillText(v,bx+120,by+18+i*16)});
+ // sway bar
+ ctx.fillStyle='#333';ctx.fillRect(bx+8,by+116,224,6);ctx.fillStyle='#4fbf8a';ctx.fillRect(bx+120-3,by+114,6,10);const sx=Math.max(-110,Math.min(110,sway*10));ctx.fillStyle='#fff';ctx.fillRect(bx+120+sx-2,by+112,4,14);
+ // windsock
+ if(R.D.wind){const wv=wind();ctx.save();ctx.translate(W-60,by+170);ctx.strokeStyle='#ccc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,40);ctx.stroke();ctx.fillStyle='#e2533a';const L=10+wv*14,dr=Math.max(0,1.2-wv)*14;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(L,dr+3);ctx.lineTo(L,dr+9);ctx.lineTo(0,12);ctx.fill();ctx.restore()}
+ // message
+ if(R.msgT>0&&R.msg){ctx.font='bold 15px -apple-system,Segoe UI,sans-serif';const tw=ctx.measureText(R.msg).width;const mx=Math.max(12+tw/2,Math.min(W-330-tw/2,340));ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(mx-tw/2-12,H-44,tw+24,30);ctx.fillStyle='#f5b301';ctx.fillText(R.msg,mx-tw/2,H-24)}
+ if(mouseMode&&joy){const jx=Math.max(-JR,Math.min(JR,joy.x-joy.x0)),jy=Math.max(-JR,Math.min(JR,joy.y-joy.y0));ctx.strokeStyle='rgba(245,179,1,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.x0,joy.y0,JR,0,7);ctx.stroke();ctx.strokeStyle='rgba(245,179,1,.25)';ctx.beginPath();ctx.moveTo(joy.x0-JR,joy.y0);ctx.lineTo(joy.x0+JR,joy.y0);ctx.moveTo(joy.x0,joy.y0-JR);ctx.lineTo(joy.x0,joy.y0+JR);ctx.stroke();ctx.fillStyle='rgba(245,179,1,.9)';ctx.beginPath();ctx.arc(joy.x0+jx,joy.y0+jy,12,0,7);ctx.fill()}
+ if(!R.started&&!R.done){ctx.font='bold 14px -apple-system,sans-serif';ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(mouseMode?'Hold & drag anywhere: left/right = trolley, down/up = hoist · Space or right-click = lock':document.activeElement===cv?'← → trolley · ↑ ↓ hoist · Shift = fine · Space = lock':'Click here to take the controls',mouseMode?250:360,150)}
+ if(R.done){ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(W/2-210,150,420,170);ctx.textAlign='center';ctx.fillStyle='#f5b301';ctx.font='bold 22px -apple-system,sans-serif';ctx.fillText('Round '+(roundIdx+1)+' complete  '+'★'.repeat(R.res.stars)+'☆'.repeat(3-R.res.stars),W/2,190);
+  ctx.fillStyle='#eee';ctx.font='15px ui-monospace,monospace';ctx.fillText(`${fmt(R.res.t)}  ·  ${R.res.mph.toFixed(0)} moves/hr (Oakland pros: ~30)`,W/2,222);ctx.fillText(`bumps ${R.bumps} · hard landings ${R.hard} · par ${fmt(R.D.par)}`,W/2,246);
+  ctx.fillStyle='#4fbf8a';ctx.font='bold 14px -apple-system,sans-serif';ctx.fillText(roundIdx<ROUNDS.length-1?'Click or press Enter for round '+(roundIdx+2)+': '+ROUNDS[roundIdx+1].name:'Shift complete! Click to start over',W/2,290);ctx.textAlign='left'}
+}
+function fmt(t){t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function frame(){
+ const now=performance.now();const el=Math.min(.05,(now-(frame.lt||now))/1000);frame.lt=now;
+ const n=Math.max(1,Math.round(el*1.5*240));for(let i=0;i<n;i++)step(1/240);
+ bg();ctx.save();ctx.setTransform(S,0,0,-S,OX,WY);world();ctx.restore();
+ ctx.fillStyle='rgba(30,40,58,.28)';ctx.fillRect(0,WY,W,H-WY);
+ if(R.D.fog){const hk=hook();const gx=OX+hk.x*S,gy=WY-hk.z*S;const fg=ctx.createRadialGradient(gx,gy+40,20,gx,gy+40,260);fg.addColorStop(0,'rgba(150,160,170,.45)');fg.addColorStop(1,'rgba(150,160,172,.9)');ctx.fillStyle=fg;ctx.fillRect(0,0,W,H)}
+ inset();hud();requestAnimationFrame(frame);
+}
+function updateRoundBtns(){const el=document.getElementById('roundBtns');el.innerHTML='';ROUNDS.forEach((r,i)=>{const b=document.createElement('button');b.className='rb'+(i===roundIdx?' cur':'');const s=results[i]?' '+'★'.repeat(results[i].stars):'';b.textContent=(i+1)+'. '+r.name+s;b.onclick=()=>{newRound(i);cv.focus()};el.appendChild(b)})}
+document.getElementById('bCtl').onclick=e=>{mouseMode=!mouseMode;joy=null;e.target.textContent='Controls: '+(mouseMode?'Mouse joystick (advanced)':'Arrow keys');e.target.className=mouseMode?'on':'';cv.focus()};
+document.getElementById('bAssist').onclick=e=>{assist=!assist;e.target.textContent='Anti-sway assist: '+(assist?'ON':'OFF');e.target.className=assist?'on':'';cv.focus()};
+document.getElementById('bRestart').onclick=()=>{newRound(roundIdx);cv.focus()};
+window.__dbg=()=>R;window.__space=space;window.__keys=keys;
+newRound(0);frame();
+})();
+</script>
+</body></html>

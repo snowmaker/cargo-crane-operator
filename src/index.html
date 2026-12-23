@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142231">
+<title>Cargo Ship Crane Operator · Port of Oakland</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23142128'/%3E%3Cpath fill='%23ffbb49' d='M4 6h24v5H4zM6 15h20v11H6zM9 9h3v9H9zm11 0h3v9h-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./touch.css">
+<script>
+(() => {
+  const override=new URLSearchParams(location.search).get('touch');
+  const media=matchMedia('(pointer: coarse)');
+  function useTouch(){
+    if(document.documentElement.classList.contains('touch'))return;
+    document.documentElement.classList.add('touch');
+    document.querySelector('meta[name="viewport"]').content='width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no';
+    window.dispatchEvent(new Event('crane-touch'));
+  }
+  if(override==='0')return;
+  if(override==='1'||media.matches)return useTouch();
+  media.addEventListener('change',()=>{if(media.matches)useTouch()});
+  addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch()},true);
+  addEventListener('touchstart',useTouch,{once:true,capture:true,passive:true});
+})();
+</script>
+</head>
+<body>
+<main id="phone" aria-label="Cargo Ship Crane Operator">
+  <div class="touchBlock" id="touchLoad" role="status">
+    <div class="watchTag">Port of Oakland</div>
+    <b id="loadTitle">Preparing the crane</b>
+    <div id="loadTrack"><i></i></div>
+  </div>
+  <div id="mobileBay">
+    <canvas id="mobileView" aria-label="Crane and cargo. Drag sideways to steer. Pinch to zoom."></canvas>
+    <div id="waterHaze"></div>
+    <div id="lineGuide" aria-hidden="true"></div>
+    <button id="touchBeacon"><span></span></button>
+  </div>
+  <section id="phoneWatch" hidden>
+    <div id="watchHeader">
+      <div><div class="watchTag" id="watchTag"></div><strong id="watchName"></strong></div>
+      <div id="watchScore"><span id="watchPoints"></span> pts</div>
+      <button class="circle" id="pauseTouch" aria-label="Pause" data-icon="pause"></button>
+    </div>
+    <div id="condition"><span id="windTouch"></span><span id="watchWeight"></span></div>
+    <div id="touchRadio" hidden role="status"><i data-icon="radio"></i><span></span></div>
+    <div id="touchConsole">
+      <div id="touchInfo" aria-live="polite">
+        <strong id="coach"></strong>
+        <span id="nextTip"></span>
+      </div>
+      <div id="leverHousing">
+        <div id="brakeGauge" hidden aria-label="Lowering gauge">
+          <div id="brakeZone"><b></b></div><i id="brakeNeedle"></i>
+        </div>
+        <button id="touchAct" class="brass"></button>
+        <div id="touchRail" role="slider" aria-label="Trolley position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+          <div id="travelSlot">
+            <i id="toGo"></i><b id="stopMarker"><i></i></b><i id="truckDot"></i><b id="finger"><i></i></b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="phoneHome">
+    <img id="touchDawn" src="./touch-dawn.webp" alt="" loading="lazy" draggable="false">
+    <div class="dawnShade"></div>
+    <header>
+      <h1 id="watchWordmark" aria-label="Cargo Ship Crane Operator"></h1>
+      <div id="watchPort">Port of Oakland <span></span></div>
+    </header>
+    <div id="homeControls">
+      <div class="jobDetail"><i data-icon="rise"></i><span id="jobBrief">Slack water · 2 lifts</span></div>
+      <button id="startTouch" class="brass"><i data-icon="play"></i> <span>Start shift</span></button>
+      <div class="homeTools">
+        <button id="touchJobs"><i data-icon="list"></i>All jobs <small id="homeStars"></small></button>
+        <button class="soundTouch" aria-label="Mute sound"></button>
+        <button class="expandTouch" aria-label="Fullscreen" hidden></button>
+      </div>
+    </div>
+  </section>
+  <section id="touchShade" hidden>
+    <div id="touchMap" class="touchCard" hidden>
+      <div class="sheetHead"><div><div class="watchTag">Port of Oakland</div><h2>Choose a job</h2></div>
+        <button id="closeJobs" class="circle" aria-label="Close jobs" data-icon="close"></button></div>
+      <div id="jobList"></div>
+      <p class="desktopNote">Full shifts, the daily ship and sail-away are on desktop.</p>
+    </div>
+    <section id="touchPause" class="touchCard" hidden>
+      <div><div class="watchTag">Berth 58</div><h2>Paused</h2></div>
+      <p id="pauseTip">Drag or tap a stop. Pinch to zoom. Hold Lower and release in green, or tap Lower then Brake.</p>
+      <button id="resumeTouch" class="brass"><i data-icon="play"></i> Resume</button>
+      <div class="homeTools">
+        <button id="resetTouch"><i data-icon="again"></i> Restart</button>
+        <button id="leaveTouch"><i data-icon="home"></i> Home</button>
+        <button class="soundTouch" aria-label="Mute sound"></button>
+        <button class="expandTouch" aria-label="Fullscreen" hidden></button>
+      </div>
+    </section>
+    <section id="touchReport" class="touchCard" hidden>
+      <div id="reportMast">
+        <div id="reportTag" class="watchTag"></div>
+        <h2>Shift complete</h2>
+        <div id="reportStars"></div>
+        <div id="reportPoints"></div>
+        <small id="reportTip" hidden>Brake in green on every lift for three stars.</small>
+      </div>
+      <div id="receipt"></div>
+      <div id="reportActions">
+        <button id="nextTouch" class="brass"></button>
+        <div class="homeTools">
+          <button id="againTouch"><i data-icon="again"></i> Replay</button>
+          <button id="homeTouch"><i data-icon="home"></i> Home</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <div id="graphicsLost" class="touchBlock" hidden>
+    <h2>Crane on standby</h2><p id="lostText">Restoring the view. Your lift is paused.</p>
+    <button id="reloadTouch" hidden>Reload game</button>
+  </div>
+</main>
+<main id="game">
+  <canvas id="view" tabindex="0" aria-label="Container crane simulator. Move with arrow keys, Shift for fine control, Space for twistlocks. C toggles the planning camera. F looks through the floor."></canvas>
+  <template id="desktopPlate">
+  <picture id="hero" hidden aria-hidden="true">
+    <source type="image/avif" srcset="./dawn.avif">
+    <img src="./dawn.jpg" alt="" decoding="async" fetchpriority="high" draggable="false">
+  </picture>
+  </template>
+  <section id="title" hidden aria-label="Main menu">
+    <div id="titleInner">
+      <header id="brand">
+        <h1 id="wordmark" aria-label="Cargo Ship Crane Operator"></h1>
+        <div id="subtitle"><b>Port of Oakland</b><span></span></div>
+      </header>
+      <div id="menuItems">
+        <button id="playShift">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4q0-1.3 1.3-.6l15 8.4q1.3.8 0 1.6l-15 8.4q-1.3.7-1.3-.6Z" fill="currentColor" stroke="none"/></svg>
+          <span id="playLabel">Start shift</span> <small id="playInfo"></small>
+        </button>
+        <button id="playDaily" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2v2H8z"/></svg>
+          Daily ship <small id="menuDay"></small>
+        </button>
+        <button id="playFree" disabled aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c3-4 4-5 6-5 5.5 0 5.5 10 0 10-3.8 0-8.2-10-12-10C.5 7 .5 17 6 17c2 0 3-1 6-5Z"/></svg>
+          Free play <small id="freeLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>After round 5</span></small>
+        </button>
+        <button id="openFilm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M5 17l-3-6 10-3 10 3-3 6M6 9V5h12v4M10 5V3h4v2M12 8v8"/></svg>Sail away</button>
+        <div id="smallActions">
+          <button id="playSettings" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Settings
+          </button>
+          <button id="playCredits" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg>Credits
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="film" hidden tabindex="-1" aria-label="Westbound passage and shift report">
+    <div id="filmStamp"><i></i><b>MV Cape Lantern</b><span id="filmPlace"></span></div>
+    <div id="filmCC" role="status" hidden><b>Dock crew</b><span id="filmWords"></span></div>
+    <section id="filmCard" aria-live="polite">
+      <div id="filmTag"></div>
+      <h2 id="filmNumber"></h2>
+      <div id="filmDetail"></div>
+    </section>
+    <section id="filmFinal" hidden aria-label="Shift report">
+      <div id="filmHeading"><b>Shift report</b> <span>Port of Oakland &nbsp; / &nbsp; Personal bests</span></div>
+      <div id="filmStats">
+        <span><b id="filmMoves"></b>Moves</span>
+        <span><b id="filmTime"></b>Time</span>
+        <span><b id="filmAccuracy"></b>Mean offset</span>
+        <span><b id="filmStars"></b>Stars</span>
+        <span><b id="filmBest"></b>Best round</span>
+      </div>
+      <div class="filmControl"><b id="filmSwing"></b><span id="filmHandling"></span></div>
+    </section>
+    <div id="filmButtons">
+      <button id="filmPause" title="Play or pause (Space)">Pause</button>
+      <button id="filmNext" title="Skip to report or return to menu (Esc)">Shift report</button>
+    </div>
+    <div id="filmRoute" aria-hidden="true"><b id="filmProgress"></b></div>
+  </section>
+  <dialog id="credits" aria-labelledby="creditTitle">
+    <header class="modalhead">
+      <div class="kicker">Port of Oakland</div>
+      <h2 id="creditTitle">Cargo Ship Crane Operator</h2>
+      <button class="x" id="closeCredits" aria-label="Close credits">×</button>
+    </header>
+    <div id="creditLines">
+      <p>Built with GPT-6.3 Astra</p>
+      <p>The ship, crew and shipping lines are fictional. The game is a tribute to the people who move cargo across San Francisco Bay.</p>
+      <p>Foreman and signalman voices generated with OpenAI’s Ash and Onyx. Harbor sounds synthesized in real time with Web Audio.</p>
+      <p>Rendered with Three.js. Text set in Lato by Łukasz Dziedzic.</p>
+    </div>
+  </dialog>
+  <section id="hud" hidden>
+    <nav aria-label="Cab controls">
+      <button id="camera" type="button" title="Toggle cross-section view (C)"></button>
+      <button id="floor" title="Look through the glass floor (F)"></button>
+      <button id="mapButton" aria-haspopup="dialog">Shift map</button>
+      <button id="settingsButton" title="Settings and pause (Esc)" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Settings
+      </button>
+      <button id="hints" type="button" title="Key guide (?)" aria-label="Toggle key guide" aria-pressed="true">?</button>
+      <button id="unmute" type="button" hidden title="Unmute sound (M)" aria-label="Unmute sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l5-4v16l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/></svg>
+      </button>
+    </nav>
+    <section id="guide" aria-label="Current instruction">
+      <div id="feedback" role="status"></div><div id="prompt"></div>
+      <div id="help"></div>
+      <div id="radio" role="status" hidden><b>Dock crew</b> <span id="words"></span></div>
+    </section>
+    <div id="dock">
+      <section id="job" class="panel" aria-label="Job card">
+        <div class="location"><span>Port of Oakland</span><span id="roundNumber">Round 1 / 5</span></div>
+        <div class="heading"><h1 id="round">Slack water, 6 am</h1><span id="count"></span></div>
+        <div id="moves"></div>
+        <div id="windMeter" hidden><span id="knots"></span><i></i><b id="front"></b></div>
+        <div class="stats">
+          <div id="clock"><b id="time">0:00</b><small id="par">PAR 3:30</small></div>
+          <div id="scores"></div>
+        </div>
+      </section>
+      <aside id="pip" class="panel" aria-label="Spreader camera">
+        <div class="feed"><div><i></i> <span id="scopeName" role="status">Spreader cam</span> <span id="lowVis" hidden>Fog</span></div><strong id="rate"></strong></div>
+        <div id="inset">
+          <div id="sights"></div><div id="clasp"></div><div id="direction"></div>
+          <span id="lee" hidden>Sheltered</span><div id="drift" aria-label="Sideways speed"></div>
+        </div>
+        <div id="meters"></div>
+      </aside>
+      <div id="pilot" hidden>Anti-sway active</div>
+    </div>
+    <div id="stick" hidden><i></i><span></span></div>
+  </section>
+  <dialog id="map" aria-labelledby="mapHeading">
+    <header class="modalhead">
+      <div class="kicker">Port of Oakland &nbsp; / &nbsp; Berth 58</div>
+      <h2 id="mapHeading">Shift map</h2>
+      <span id="tally"></span>
+      <button id="dailyButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2v2H8z"/></svg>Daily ship</button>
+      <button class="x" id="closeMap" aria-label="Close shift map">×</button>
+    </header>
+    <div class="mapGrid">
+      <div id="rounds" role="group" aria-label="Select a round"></div>
+      <section id="jobPreview">
+        <div class="chartArt" aria-hidden="true">
+          <svg viewBox="0 0 340 116" preserveAspectRatio="xMidYMid slice">
+            <circle cx="256" cy="42" r="19" fill="#ffefc2"/>
+            <path d="M-5 97 35 76 50 73 64 63 81 52 101 50 133 69 157 73 176 82 204 73 247 70 265 66 274 64 317 72 345 58v58H-5Z" fill="#445065" opacity=".54"/>
+            <path d="M224 94v-10h8V68h6v-7h4v7h6v11h5V65h7v10h5v-4h6l6-37 5 37h3V58h6v4h7V43q4-11 9 0v21h4V52h10v22h6v-5h9v26Z" fill="#37495a"/>
+            <g stroke="#253647" fill="none">
+              <path d="M-2 74 220 80M44 30V95M162 30V92" stroke-width="3"/>
+              <path d="M-2 66q22-3 46-33 59 73 118 0 29 39 91 46M47 41V78M68 55V76M90 68v9M113 69v9M135 59v19M158 39v40M188 60v19M203 70v10" stroke-width="1.2"/>
+            </g>
+            <path d="M0 91h340v26H0Z" fill="#243a49"/><path d="M84 93h96m10 7h63m-43 6h27M25 99h41" stroke="#f0c799" opacity=".7" stroke-width="1.4"/>
+            <path d="M0 107h108l37-9H84V86H56V75H31V22H8V7H0ZM30 25l82 11 2 7-84-11ZM55 27l11-19 4 1 7 22-5-1-6-13-6 11ZM34 93l12-65h7L42 93ZM74 91 60 34h8l15 57Z" fill="#142531"/>
+            <path d="M10 21 67 10l46 27M94 40v29M103 40v29" fill="none" stroke="#142531" stroke-width="1.25"/>
+            <path d="M89 69h18v9H89z" fill="#cf6b34"/>
+          </svg>
+        </div>
+        <div class="briefBody">
+          <div id="mapFacts" class="kicker"></div>
+          <h3 id="jobTitle"></h3><p id="brief"></p><p id="best"></p>
+          <div id="practice" hidden>
+            <label>Light<select id="period"><option value="dawn">Dawn</option><option value="day">Afternoon</option><option value="gold">Golden hour</option><option value="night">Midnight fog</option></select></label>
+            <label>Wind<select id="wind"><option value="0">Calm</option><option value="0.3">Light</option><option value="0.4">Bay breeze</option><option value="0.45">Breeze</option><option value="0.6">Steady</option><option value="0.7">Westerly</option><option value="1">Gusty</option></select></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer><button id="free">Free play</button><small id="storage"></small><button id="begin" class="solid"></button></footer>
+  </dialog>
+  <dialog id="dailyBoard" aria-labelledby="dayName">
+    <header class="modalhead">
+      <div class="kicker"><span id="daySerial"></span> &nbsp; / &nbsp; <span id="date"></span></div>
+      <h2 id="dayName"></h2>
+      <button class="x" id="closeDaily" aria-label="Close daily ship">×</button>
+    </header>
+    <section class="manifest">
+      <div class="sliphead">
+        <div><b>MV Cape Lantern</b><small id="dayWeather"></small></div>
+        <div id="dayTarget"></div>
+      </div>
+      <p id="dayTask"></p>
+      <ol id="dayMoves"></ol>
+    </section>
+    <div class="dayLog"><strong id="dayBest"></strong><small id="daySave"></small></div>
+    <textarea id="bestCopyText" class="fallback" readonly aria-label="Daily record text" hidden></textarea>
+    <footer><button id="bestCopy" hidden>Copy result</button><button id="startDay" class="solid">Start daily</button></footer>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settingTitle">
+    <header class="modalhead">
+      <div class="kicker" id="pauseLabel">Berth 58 &nbsp; / &nbsp; Paused</div>
+      <h2 id="settingTitle">Crane settings</h2>
+      <button class="x" id="closeSettings" type="button" title="Resume (Esc)" aria-label="Close settings">×</button>
+    </header>
+    <div class="settingBody">
+      <div class="flexline"><h3 id="controlHeading">Controls</h3><span id="inputMode" class="note"></span></div>
+      <div class="segments" role="group" aria-labelledby="controlHeading">
+        <button id="arrows" aria-pressed="true">Arrow keys</button>
+        <button id="control" aria-pressed="false">Mouse joystick <em>Advanced</em></button>
+      </div>
+      <p id="instructions"></p>
+      <div class="assists">
+      <div class="option">
+        <div><h3>Anti-sway assist</h3><p>Helps the load settle after you brake.</p></div>
+        <button id="assist" class="switch" aria-label="Anti-sway assist" aria-pressed="false">Off</button>
+      </div>
+      <div class="option">
+        <div><h3>Easy · Show metres</h3><p>Restore exact offsets. Scores show Assisted.</p></div>
+        <button id="easy" class="switch" aria-label="Easy · Show metres" aria-pressed="false">Off</button>
+      </div>
+      </div>
+      <div class="option" id="visuals">
+        <div><label for="quality">Graphics</label><p class="note" id="qualityStatus"></p></div>
+        <select id="quality" aria-label="Graphics quality">
+          <option value="auto">Auto</option><option value="high">High</option>
+          <option value="medium">Medium</option><option value="low">Low</option>
+        </select>
+      </div>
+      <div class="option" id="soundOptions">
+        <label for="volume">Sound</label>
+        <button id="mute" aria-label="Mute sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l5-4v16l-5-4H3z" fill="currentColor"/>
+            <path class="soundOn" d="M15 9q3 3 0 6M18 6q6 6 0 12"/><path class="soundOff" d="m16 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <input id="volume" type="range" min="0" max="100" value="75" aria-label="Sound volume">
+        <span>Captions</span>
+        <button id="captions" aria-pressed="true" class="switch" aria-label="Dock crew captions">On</button>
+      </div>
+      <p class="note" id="aiVoice">The dock crew voices are AI-generated.</p>
+      <section class="tips">
+        <h3>Landing guide</h3>
+        <p id="roundTip">Clear the stacks. Brake early and hold Shift for the final approach.</p>
+        <p id="limits">Land within 30 cm, below 0.5 m/s sideways and at most 1 m/s down.</p>
+        <p>Within 10 cm earns 10 extra points. Red swing alarms cost 6 points per second.</p>
+        <div><kbd>C</kbd> Plan &nbsp; <kbd>F</kbd> Floor &nbsp; <kbd>?</kbd> Key guide &nbsp; <kbd>M</kbd> Mute &nbsp; <kbd>Esc</kbd> Pause</div>
+      </section>
+    </div>
+    <footer><button id="titleButton">Main menu</button><button id="restart">Restart round</button><button class="solid" id="resume" autofocus>Resume</button></footer>
+  </dialog>
+  <dialog id="results" aria-labelledby="finishTitle">
+    <header class="modalhead"><div class="kicker" id="completion">Berth 58 &nbsp; / &nbsp; Round 1 complete</div>
+      <h2 id="finishTitle">Four boxes ashore</h2></header>
+    <div id="stars"></div><div id="report"></div>
+    <section class="next">
+      <div class="nextlabel">Coming next: <b>the 2 pm westerly</b></div>
+      <svg viewBox="0 0 236 84" aria-hidden="true">
+        <path fill="#657883" d="M0 77l28-7 13-11 14 3 18-7 12 4 16-7 9 5 27-9 16-5 23 9 22-8 22 7 19-2v35H0Z"/>
+        <g stroke="#f8f4de" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M56 35h50c16 0 9-20 0-12m-79 4h65m-34 17h31q10 0 6 10m31-23h26m59 6h24"/>
+        </g>
+        <path fill="#304654" d="M130 84l10-35h3l7 35h-4l-2-13h-8l-2 13ZM139 41h3v9h-3z"/>
+        <path stroke="#243742" stroke-width="2.5" d="M172 28l-2 55"/><path fill="#d04b26" d="M173 22l56-12 1 11-54 21z"/>
+        <path fill="#fff2ce" d="M185 19l3 18 8-3-3-17zm18-4 3 15 7-3-3-13z"/>
+        <path fill="#22343c" d="M0 81l50-7 33 4 48-8 25 5 36-2 44-5v16H0Z"/>
+      </svg>
+    </section>
+    <textarea id="copyText" class="fallback" readonly aria-label="Result text" hidden></textarea>
+    <footer><button id="resultHome">Menu</button><button id="resultMap">Shift map</button><button id="copy" class="solid" hidden>Copy result</button><button id="replay">Replay</button><button class="solid" id="advance" autofocus>Next round</button></footer>
+  </dialog>
+  <div id="loading">PORT OF OAKLAND &nbsp; • &nbsp; Preparing the crane…</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
